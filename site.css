@@ -34,8 +34,8 @@ a:hover{color:var(--dial);text-decoration-color:var(--dial)}
 /* ---------- sticky nav ---------- */
 header.site{position:sticky;top:0;z-index:20;background:rgba(21,19,15,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 header.site .wide{display:flex;align-items:center;flex-wrap:wrap;gap:0 32px;min-height:56px}
-.brand{font:500 22px/1 var(--serif);letter-spacing:-.01em;color:var(--text);text-decoration:none}
-.brand:hover{color:var(--text)}
+.brand{display:flex;align-items:center;padding:14px 0;line-height:0;text-decoration:none}
+.brand img{display:block;height:28px;width:auto}
 nav.site{display:flex;flex-wrap:wrap;gap:0 22px;margin-left:auto}
 nav.site a{font:600 12px/1 var(--sans);letter-spacing:.08em;color:var(--text-2);text-decoration:none;padding:22px 0}
 nav.site a:hover{color:var(--text)}
@@ -109,11 +109,13 @@ section.block p{max-width:38em}
 /* ---------- footer ---------- */
 footer.site{border-top:1px solid var(--line);padding:56px 0 72px;font-size:14px;line-height:1.7;color:var(--text-2)}
 footer.site p{margin:0 0 8px}
+.foot-logo{display:block;height:64px;width:auto;margin:0 0 28px}
 
 /* ---------- narrow screens: nav scrolls in one row inside its own container ---------- */
 @media (max-width:719px){
   header.site .wide{gap:0}
-  .brand{display:block;width:100%;padding-top:14px;font-size:20px}
+  .brand{width:100%;padding:12px 0}
+  .brand img{height:24px}
   nav.site{flex-wrap:nowrap;overflow-x:auto;margin-left:0;width:100%;gap:0 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   nav.site::-webkit-scrollbar{display:none}
   nav.site a{white-space:nowrap;padding:16px 0 14px}
@@ -127,7 +129,8 @@ footer.site p{margin:0 0 8px}
 
 /* ---------- legal and support pages (Home link only in the header; no dial, no animation) ---------- */
 body.sub header.site .wide{flex-wrap:nowrap;justify-content:space-between}
-body.sub .brand{display:inline;width:auto;padding-top:0;font-size:22px}
+body.sub .brand{width:auto;padding:14px 0}
+@media (max-width:719px){body.sub .brand{padding:12px 0}}
 body.sub nav.site{width:auto;overflow:visible;margin-left:auto}
 body.sub nav.site a{padding:22px 0}
 .legal{padding:72px 0 88px}
