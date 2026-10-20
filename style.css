@@ -35,9 +35,10 @@ a:hover{color:var(--accent)}
 .wide{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
 header.site{border-bottom:1px solid var(--border)}
-header.site .wide{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+header.site .wide{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding-block:12px;min-height:60px}
 .brand{font-family:var(--serif);font-size:1.5rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
-nav.site a{font-size:.9rem;color:var(--muted);text-decoration:none;margin-left:20px}
+nav.site{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav.site a{font-size:.9rem;color:var(--muted);text-decoration:none}
 nav.site a:hover{color:var(--ink)}
 
 .hero{padding:72px 0 56px}
