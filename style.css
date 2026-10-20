@@ -9,21 +9,30 @@
   --shadow:0 1px 2px rgba(28,26,23,.04),0 8px 24px -12px rgba(28,26,23,.12);
 }
 @media (prefers-color-scheme:dark){
-  :root{
+  :root:not([data-theme="light"]){
     --ground:#141210; --surface:#1D1A16; --surface-2:#252119;
     --ink:#F1ECE3; --muted:#A29A8E; --faint:#7C746A;
     --accent:#FF6A3D; --accent-deep:#FF8A63; --accent-wash:#2B1A12;
     --border:#2E2921; --border-strong:#443D32;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.6);
+    color-scheme:dark;
   }
+}
+:root[data-theme="dark"]{
+    --ground:#141210; --surface:#1D1A16; --surface-2:#252119;
+    --ink:#F1ECE3; --muted:#A29A8E; --faint:#7C746A;
+    --accent:#FF6A3D; --accent-deep:#FF8A63; --accent-wash:#2B1A12;
+    --border:#2E2921; --border-strong:#443D32;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.6);
+    color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:var(--accent-deep)}
 a:hover{color:var(--accent)}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px}
-.wide{max-width:960px;margin:0 auto;padding:0 16px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wide{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
 header.site{border-bottom:1px solid var(--border)}
 header.site .wide{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
@@ -33,6 +42,7 @@ nav.site a:hover{color:var(--ink)}
 
 .hero{padding:72px 0 56px}
 .eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);font-weight:600;margin:0 0 16px}
+h1,h2{text-wrap:balance}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.25rem,6vw,3.5rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 20px}
 h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.75rem,4vw,2.25rem);line-height:1.15;letter-spacing:-.01em;margin:0 0 16px}
 h3{font-size:1.0625rem;font-weight:600;margin:0 0 6px}
