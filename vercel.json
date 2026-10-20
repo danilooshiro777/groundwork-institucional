@@ -1,6 +1,8 @@
 {
   "rewrites": [
     { "source": "/preview-a/:page(support|refund|privacy|terms).html", "destination": "/:page.html" },
-    { "source": "/preview-a/style.css", "destination": "/style.css" }
+    { "source": "/preview-a/style.css", "destination": "/style.css" },
+    { "source": "/preview-b/:page(support|refund|privacy|terms).html", "destination": "/:page.html" },
+    { "source": "/preview-b/style.css", "destination": "/style.css" }
   ]
 }
