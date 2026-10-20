@@ -1,0 +1,134 @@
+/* Option C — Analog Radio: warm charcoal, paper-coloured text, an amber dial light. Editorial, not tech. */
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#15130F;
+  --surface:#1E1B16;
+  --line:rgba(237,230,218,.14);
+  --text:#EDE6DA;
+  --text-2:#A39A8B;
+  --dial:#F2A541;        /* "Open Antenna", hero key-fact markers, focus rings, active nav, link hover */
+  --static:#C8553D;      /* "Blocked Signal" */
+  --static-label:#DA6A50;/* same brick hue, lightened so the 12px hero label reaches AA (5.2:1) */
+  --ok:#8FBF8F;          /* "14-day guarantee" marker */
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{display:block}
+p{margin:0 0 20px}
+b{font-weight:600}
+
+a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(163,154,139,.55)}
+a:hover{color:var(--dial);text-decoration-color:var(--dial)}
+:focus-visible{outline:2px solid var(--dial);outline-offset:3px;border-radius:2px}
+
+.wrap{max-width:768px;margin:0 auto;padding-left:24px;padding-right:24px}
+.wide{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
+
+/* ---------- sticky nav ---------- */
+header.site{position:sticky;top:0;z-index:20;background:rgba(21,19,15,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.site .wide{display:flex;align-items:center;flex-wrap:wrap;gap:0 32px;min-height:56px}
+.brand{font:500 22px/1 var(--serif);letter-spacing:-.01em;color:var(--text);text-decoration:none}
+.brand:hover{color:var(--text)}
+nav.site{display:flex;flex-wrap:wrap;gap:0 22px;margin-left:auto}
+nav.site a{font:600 12px/1 var(--sans);letter-spacing:.08em;color:var(--text-2);text-decoration:none;padding:22px 0}
+nav.site a:hover{color:var(--text)}
+nav.site a[aria-current="true"]{color:var(--dial)}
+
+/* ---------- hero: the tuning dial ---------- */
+.hero{position:relative;overflow:hidden;padding:136px 0 96px}
+.hero::after{ /* faint grain, fades to nothing once the needle has settled */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+  animation:grain 1.2s ease-out both;
+}
+@keyframes grain{from{opacity:.04}to{opacity:0}}
+.hero .wrap{position:relative;z-index:1}
+
+/* dial line with ticks every 24px, a taller tick every 120px, and a 2px needle */
+.hero .wrap::before{
+  content:"";position:absolute;top:-64px;left:24px;right:24px;height:22px;
+  border-bottom:1px solid var(--line);
+  background:
+    repeating-linear-gradient(90deg,rgba(237,230,218,.14) 0 1px,transparent 1px 120px) left bottom/100% 22px no-repeat,
+    repeating-linear-gradient(90deg,rgba(237,230,218,.14) 0 1px,transparent 1px 24px) left bottom/100% 9px no-repeat;
+}
+.hero .wrap::after{
+  content:"";position:absolute;top:-70px;left:50%;width:2px;height:34px;margin-left:-1px;
+  background:var(--dial);box-shadow:0 0 10px rgba(242,165,65,.45);
+  animation:needle 1.2s ease-out both;
+}
+@keyframes needle{from{left:20%}to{left:50%}}
+
+.eyebrow{font:600 12px/1.4 var(--sans);letter-spacing:.08em;color:var(--static-label);margin:0 0 24px}
+h1{font:500 clamp(2.5rem,6.2vw,4rem)/1.08 var(--serif);letter-spacing:-.01em;margin:0 0 28px;text-wrap:balance}
+.lede{font:400 clamp(1.0625rem,2.2vw,1.25rem)/1.65 var(--sans);color:var(--text-2);max-width:34em;margin:0}
+
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;list-style:none;padding:0;margin:40px 0 0;font:600 12px/1.5 var(--sans);letter-spacing:.08em;color:var(--text-2)}
+.facts li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dial);margin-right:10px;vertical-align:1px}
+.facts li:last-child::before{background:var(--ok)}
+
+/* ---------- editorial sections ---------- */
+section.block{padding:52px 0;scroll-margin-top:72px}
+h2{font:500 clamp(1.75rem,3.6vw,2.25rem)/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 32px;padding-bottom:18px;border-bottom:1px solid var(--line);text-align:left;text-wrap:balance}
+section.block p{max-width:38em}
+.muted{color:var(--text-2)}
+.small{font-size:14px;line-height:1.7}
+
+#how p:nth-of-type(1) b{color:var(--static);font-weight:700;font-size:1.1em}
+#how p:nth-of-type(2) b{color:var(--dial);font-weight:600}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:32px 0 0}
+.tags li{font:600 12px/1.4 var(--sans);letter-spacing:.08em;border:1px solid var(--line);border-radius:4px;padding:8px 12px;color:var(--text-2)}
+
+.inside{list-style:none;margin:0;padding:0}
+.inside li{padding:20px 0;border-bottom:1px solid var(--line);color:var(--text-2)}
+.inside li:first-child{padding-top:0}
+.inside li b,.price li b,.addons li b{color:var(--text);font-weight:600}
+
+.price{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:28px;margin-top:32px}
+.price .amt{font:600 clamp(1.75rem,5vw,2.5rem)/1.15 var(--sans);color:var(--text)}
+.price .amt small{font:600 12px/1.4 var(--sans);letter-spacing:.08em;color:var(--text-2);margin-left:10px}
+.price ul{list-style:none;margin:20px 0 0;padding:0;color:var(--text-2)}
+.price ul li{padding:14px 0;border-bottom:1px solid var(--line)}
+.price ul li:last-child{border-bottom:0;padding-bottom:0}
+.addons{margin-top:24px;padding-top:4px;border-top:1px solid var(--line)}
+.addons ul{margin-top:0}
+.addons ul li:last-child{border-bottom:1px solid var(--line);padding-bottom:14px}
+.addons p{color:var(--text-2);font-size:14px;line-height:1.7;margin:16px 0 0}
+
+.notice{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px 24px;color:var(--text-2);margin-top:32px;max-width:38em}
+
+/* ---------- footer ---------- */
+footer.site{border-top:1px solid var(--line);padding:56px 0 72px;font-size:14px;line-height:1.7;color:var(--text-2)}
+footer.site p{margin:0 0 8px}
+
+/* ---------- narrow screens: nav scrolls in one row inside its own container ---------- */
+@media (max-width:1139px){
+  header.site .wide{gap:0}
+  .brand{display:block;width:100%;padding-top:14px;font-size:20px}
+  nav.site{flex-wrap:nowrap;overflow-x:auto;margin-left:0;width:100%;gap:0 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav.site::-webkit-scrollbar{display:none}
+  nav.site a{white-space:nowrap;padding:16px 0 14px}
+  html{scroll-padding-top:100px}
+  section.block{scroll-margin-top:100px}
+}
+@media (max-width:719px){
+  section.block{padding:34px 0}
+  .hero{padding:112px 0 64px}
+  .price{padding:22px}
+  footer.site{padding:44px 0 56px}
+}
+
+/* the needle and the grain are the only motion on the page */
+@media (prefers-reduced-motion:reduce){
+  .hero::after{animation:none}
+  .hero .wrap::after{animation:none}
+}
