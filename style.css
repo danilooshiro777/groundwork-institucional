@@ -93,3 +93,11 @@ footer.site a{color:var(--muted)}
 .legal table{border-collapse:collapse;width:100%;font-size:.9rem;margin:12px 0}
 .legal th,.legal td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
 .legal th{background:var(--surface-2)}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:20px 0 0}
+.tags li{font-size:.85rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 14px}
+.inside{list-style:none;margin:20px 0 0;padding:0;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);overflow:hidden}
+.inside li{padding:16px 20px;border-top:1px solid var(--border)}
+.inside li:first-child{border-top:0}
+.addons ul{margin:0 0 12px;padding-left:1.1em}
+.addons li{margin-bottom:8px}
