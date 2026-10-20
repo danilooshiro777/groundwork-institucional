@@ -1,7 +1,7 @@
-/* Preview C: marks the active section in the nav. No animation, no network. */
+/* Marks the active section in the nav. No animation, no network. */
 (function () {
   var nav = document.querySelector('nav.site');
-  var ids = ['how', 'inside', 'price', 'offers', 'about', 'contact'];
+  var ids = ['how', 'inside', 'price', 'offers', 'contact'];
   var links = {};
   ids.forEach(function (id) { links[id] = document.querySelector('nav.site a[href="#' + id + '"]'); });
   var current = null;
