@@ -13,6 +13,8 @@
       var el = document.getElementById(id);
       if (el && el.getBoundingClientRect().top <= 140) active = id;
     });
+    // no fim da pagina a ultima secao e curta demais pra alcancar o topo: marca ela como ativa
+    if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 2) active = ids[ids.length - 1];
     if (active === current) return;
     current = active;
     ids.forEach(function (id) {

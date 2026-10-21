@@ -76,7 +76,7 @@ h1{font:500 clamp(2.5rem,6.2vw,4rem)/1.08 var(--serif);letter-spacing:-.01em;mar
 .facts li:last-child::before{background:var(--ok)}
 
 /* ---------- editorial sections ---------- */
-section.block{padding:52px 0;scroll-margin-top:72px}
+section.block{padding:52px 0}
 h2{font:500 clamp(1.75rem,3.6vw,2.25rem)/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 32px;padding-bottom:18px;border-bottom:1px solid var(--line);text-align:left;text-wrap:balance}
 section.block p{max-width:38em}
 .muted{color:var(--text-2)}
@@ -120,7 +120,7 @@ footer.site p{margin:0 0 8px}
   nav.site::-webkit-scrollbar{display:none}
   nav.site a{white-space:nowrap;padding:16px 0 14px}
   html{scroll-padding-top:100px}
-  section.block{scroll-margin-top:100px;padding:34px 0}
+  section.block{padding:34px 0}
   .hero{padding:112px 0 64px}
   .price{padding:22px}
   footer.site{padding:44px 0 56px}
